@@ -1,0 +1,57 @@
+package com.orbit.app.ui.calendar
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.orbit.app.AppContainer
+import com.orbit.app.data.EventWithTags
+import com.orbit.app.data.Todo
+import java.time.LocalDate
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+enum class CalendarMode { MONTH, WEEK, DAY }
+
+/**
+ * Everything shown on one calendar day. Later sections (gym sessions, period days,
+ * diary entries) plug in here as extra lists.
+ */
+data class DayItems(
+    val events: List<EventWithTags> = emptyList(),
+    val todos: List<Todo> = emptyList(),
+) {
+    val isEmpty get() = events.isEmpty() && todos.isEmpty()
+}
+
+class CalendarViewModel(private val app: AppContainer) : ViewModel() {
+    val mode = MutableStateFlow(CalendarMode.MONTH)
+    val selected = MutableStateFlow(LocalDate.now())
+
+    private val window = MutableStateFlow(LocalDate.now().minusMonths(2) to LocalDate.now().plusMonths(2))
+
+    /** Makes sure data for [from]..[to] is loaded; widens the window generously so swiping stays smooth. */
+    fun ensureLoaded(from: LocalDate, to: LocalDate) {
+        val (a, b) = window.value
+        if (from < a || to > b) window.value = from.minusMonths(2) to to.plusMonths(2)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val items: StateFlow<Map<LocalDate, DayItems>> = window.flatMapLatest { (from, to) ->
+        combine(app.repo.eventsBetween(from, to), app.repo.todosBetween(from, to)) { events, todos ->
+            val byDayEvents = events.groupBy { it.event.localDate }
+            val byDayTodos = todos.groupBy { it.localDueDate!! }
+            (byDayEvents.keys + byDayTodos.keys).associateWith {
+                DayItems(byDayEvents[it].orEmpty(), byDayTodos[it].orEmpty())
+            }
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+    fun toggleTodo(todo: Todo) {
+        app.appScope.launch { app.repo.setTodoDone(todo, !todo.done) }
+    }
+}
