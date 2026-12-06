@@ -122,8 +122,8 @@ fun CompareScreen(onBack: () -> Unit) {
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-                MonthSwitcher(a, onChange = { vm.monthA.value = it }, modifier = Modifier.weight(1f))
-                MonthSwitcher(b, onChange = { vm.monthB.value = it }, modifier = Modifier.weight(1f))
+                MonthSwitcher(a, onChange = { vm.monthA.value = it }, modifier = Modifier.weight(1f), compact = true)
+                MonthSwitcher(b, onChange = { vm.monthB.value = it }, modifier = Modifier.weight(1f), compact = true)
             }
             CompareTable(byMonth[a].orEmpty(), byMonth[b].orEmpty(), categories, currency)
             Spacer(Modifier.height(32.dp))
@@ -159,7 +159,7 @@ private fun IncomeExpenseChart(history: List<Pair<YearMonth, MonthTotals>>, curr
     // Readout for the selected month (the chart's tooltip)
     val (selMonth, selTotals) = history[selected.coerceIn(0, history.lastIndex)]
     Text(
-        "${Fmt.monthYear(selMonth)}:  +${MoneyFmt.format(selTotals.income, currency)}  ·  −${MoneyFmt.format(selTotals.expense, currency)}  ·  ${MoneyFmt.format(selTotals.saved, currency)}",
+        "${Fmt.monthYear(selMonth)}:  ${MoneyFmt.format(selTotals.income, currency, signed = true)}  ·  ${MoneyFmt.format(-selTotals.expense, currency)}  ·  ${MoneyFmt.format(selTotals.saved, currency)}",
         style = MaterialTheme.typography.bodySmall,
         fontWeight = FontWeight.SemiBold,
     )

@@ -84,6 +84,9 @@ object Fmt {
     fun monthYear(month: YearMonth): String =
         month.format(DateTimeFormatter.ofPattern("LLLL yyyy", locale)).cap()
 
+    fun shortMonthYear(month: YearMonth): String =
+        month.format(DateTimeFormatter.ofPattern("LLL yyyy", locale)).replace(".", "").cap()
+
     fun fullDate(date: LocalDate): String =
         date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)).cap()
 

@@ -131,8 +131,8 @@ fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, 
                             Text(MoneyFmt.format(totals.saved, currency), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                         }
                         Column(horizontalAlignment = Alignment.End) {
-                            Text("+" + MoneyFmt.format(totals.income, currency), style = MaterialTheme.typography.bodyMedium)
-                            Text("−" + MoneyFmt.format(totals.expense, currency), style = MaterialTheme.typography.bodyMedium)
+                            Text(MoneyFmt.format(totals.income, currency, signed = true), style = MaterialTheme.typography.bodyMedium)
+                            Text(MoneyFmt.format(-totals.expense, currency), style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }

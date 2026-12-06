@@ -158,14 +158,21 @@ private fun MoneyFab(onAdd: (Boolean) -> Unit) {
 }
 
 @Composable
-fun MonthSwitcher(month: YearMonth, onChange: (YearMonth) -> Unit, modifier: Modifier = Modifier, allowFuture: Boolean = false) {
-    Row(modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+fun MonthSwitcher(
+    month: YearMonth,
+    onChange: (YearMonth) -> Unit,
+    modifier: Modifier = Modifier,
+    allowFuture: Boolean = false,
+    compact: Boolean = false,
+) {
+    Row(modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = { onChange(month.minusMonths(1)) }) {
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_month))
         }
         Text(
-            Fmt.monthYear(month),
+            if (compact) Fmt.shortMonthYear(month) else Fmt.monthYear(month),
             style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             modifier = Modifier.weight(1f),
