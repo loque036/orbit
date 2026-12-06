@@ -64,10 +64,13 @@ import kotlinx.coroutines.withContext
 import androidx.compose.runtime.rememberCoroutineScope
 
 @Composable
-fun MoreScreen(onOpenTags: () -> Unit, onOpenSettings: () -> Unit) {
+fun MoreScreen(onOpenTags: () -> Unit, onOpenSettings: () -> Unit, onOpenMoney: () -> Unit, onOpenDiary: () -> Unit) {
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_more), fontWeight = FontWeight.SemiBold) }) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState())) {
-            SectionTitle(stringResource(R.string.nav_more))
+            SectionTitle(stringResource(R.string.more_sections))
+            NavItem(Icons.Outlined.AccountBalanceWallet, stringResource(R.string.module_money), onOpenMoney, stringResource(R.string.module_money_hint))
+            NavItem(Icons.AutoMirrored.Outlined.MenuBook, stringResource(R.string.module_diary), onOpenDiary, stringResource(R.string.module_diary_hint))
+            SectionTitle(stringResource(R.string.more_tools))
             NavItem(Icons.AutoMirrored.Outlined.Label, stringResource(R.string.tags), onOpenTags)
             NavItem(Icons.Outlined.Settings, stringResource(R.string.settings), onOpenSettings)
             SectionTitle(stringResource(R.string.more_coming_soon))
@@ -75,8 +78,6 @@ fun MoreScreen(onOpenTags: () -> Unit, onOpenSettings: () -> Unit) {
                 Icons.Outlined.School to R.string.module_studies,
                 Icons.Outlined.FitnessCenter to R.string.module_gym,
                 Icons.Outlined.FavoriteBorder to R.string.module_health,
-                Icons.AutoMirrored.Outlined.MenuBook to R.string.module_diary,
-                Icons.Outlined.AccountBalanceWallet to R.string.module_money,
             ).forEach { (icon, label) ->
                 ListItem(
                     headlineContent = { Text(stringResource(label)) },
@@ -170,6 +171,8 @@ fun SettingsScreen(onBack: () -> Unit) {
                     )
                 },
             )
+
+            MoneyDiarySettings()
 
             SectionTitle(stringResource(R.string.backup))
             NavItem(

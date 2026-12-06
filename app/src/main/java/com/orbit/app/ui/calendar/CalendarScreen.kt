@@ -20,6 +20,7 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.Today
 import androidx.compose.material3.HorizontalDivider
@@ -72,7 +73,7 @@ fun startOfWeek(date: LocalDate): LocalDate =
     date.with(TemporalAdjusters.previousOrSame(Fmt.firstDayOfWeek()))
 
 @Composable
-fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Unit) {
+fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Unit, onOpenDiary: (LocalDate) -> Unit) {
     val vm = appViewModel { CalendarViewModel(it) }
     val mode by vm.mode.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
@@ -167,6 +168,7 @@ fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Uni
                         onOpenEvent = { onOpenEvent(it, selected) },
                         onToggleTodo = vm::toggleTodo,
                         onOpenTodo = { editingTodo = it },
+                        onOpenDiary = { onOpenDiary(selected) },
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -329,6 +331,7 @@ fun DayAgenda(
     onOpenEvent: (Long) -> Unit,
     onToggleTodo: (Todo) -> Unit,
     onOpenTodo: (Todo) -> Unit,
+    onOpenDiary: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(modifier.fillMaxWidth()) {
@@ -344,6 +347,13 @@ fun DayAgenda(
         items(day.events, key = { "e" + it.event.id }) { EventRow(it, onClick = { onOpenEvent(it.event.id) }) }
         items(day.todos, key = { "t" + it.id }) {
             TodoRow(it, onToggle = { onToggleTodo(it) }, onClick = { onOpenTodo(it) }, showDate = false)
+        }
+        if (day.diary != null) item(key = "diary") {
+            androidx.compose.material3.ListItem(
+                headlineContent = { Text(stringResource(R.string.calendar_diary_entry)) },
+                leadingContent = { Icon(Icons.AutoMirrored.Outlined.MenuBook, null, tint = MaterialTheme.colorScheme.primary) },
+                modifier = Modifier.clickable(onClick = onOpenDiary),
+            )
         }
         item { Spacer(Modifier.height(96.dp)) }
     }

@@ -34,6 +34,13 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.orbit.app.R
 import com.orbit.app.ui.calendar.CalendarScreen
+import com.orbit.app.ui.diary.DiaryEditorScreen
+import com.orbit.app.ui.diary.DiaryGate
+import com.orbit.app.ui.diary.DiaryListScreen
+import com.orbit.app.ui.money.CompareScreen
+import com.orbit.app.ui.money.MoneyCategoriesScreen
+import com.orbit.app.ui.money.MoneyScreen
+import com.orbit.app.ui.money.RecurringScreen
 import com.orbit.app.ui.event.EventEditorScreen
 import com.orbit.app.ui.home.HomeScreen
 import com.orbit.app.ui.settings.MoreScreen
@@ -96,17 +103,24 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                         onOpenEvent = { id, date -> nav.navigate(eventRoute(id, date)) },
                         onOpenTodos = { nav.switchTab("todo") },
                         onOpenCalendar = { nav.switchTab("calendar") },
+                        onOpenMoney = { nav.navigate("money") },
                     )
                 }
                 composable("calendar") {
                     CalendarScreen(
                         onOpenEvent = { id, date -> nav.navigate(eventRoute(id, date)) },
                         onOpenTags = { nav.navigate("tags") },
+                        onOpenDiary = { nav.navigate("diary/${it.toEpochDay()}") },
                     )
                 }
                 composable("todo") { TodoScreen() }
                 composable("more") {
-                    MoreScreen(onOpenTags = { nav.navigate("tags") }, onOpenSettings = { nav.navigate("settings") })
+                    MoreScreen(
+                        onOpenTags = { nav.navigate("tags") },
+                        onOpenSettings = { nav.navigate("settings") },
+                        onOpenMoney = { nav.navigate("money") },
+                        onOpenDiary = { nav.navigate("diary") },
+                    )
                 }
                 composable(
                     "event?id={id}&date={date}",
@@ -125,6 +139,27 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                 }
                 composable("tags") { TagsScreen(onBack = { nav.popBackStack() }) }
                 composable("settings") { SettingsScreen(onBack = { nav.popBackStack() }) }
+                composable("money") {
+                    MoneyScreen(
+                        onBack = { nav.popBackStack() },
+                        onCompare = { nav.navigate("money/compare") },
+                        onRecurring = { nav.navigate("money/recurring") },
+                        onCategories = { nav.navigate("money/categories") },
+                    )
+                }
+                composable("money/compare") { CompareScreen(onBack = { nav.popBackStack() }) }
+                composable("money/recurring") { RecurringScreen(onBack = { nav.popBackStack() }) }
+                composable("money/categories") { MoneyCategoriesScreen(onBack = { nav.popBackStack() }) }
+                composable("diary") {
+                    DiaryGate(onBack = { nav.popBackStack() }) {
+                        DiaryListScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate("diary/${it.toEpochDay()}") })
+                    }
+                }
+                composable("diary/{date}", arguments = listOf(navArgument("date") { type = NavType.LongType })) { entry ->
+                    DiaryGate(onBack = { nav.popBackStack() }) {
+                        DiaryEditorScreen(LocalDate.ofEpochDay(entry.arguments!!.getLong("date")), onBack = { nav.popBackStack() })
+                    }
+                }
             }
         }
     }

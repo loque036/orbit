@@ -3,6 +3,7 @@ package com.orbit.app.ui.calendar
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.orbit.app.AppContainer
+import com.orbit.app.data.DiaryEntry
 import com.orbit.app.data.EventWithTags
 import com.orbit.app.data.Todo
 import java.time.LocalDate
@@ -24,8 +25,9 @@ enum class CalendarMode { MONTH, WEEK, DAY }
 data class DayItems(
     val events: List<EventWithTags> = emptyList(),
     val todos: List<Todo> = emptyList(),
+    val diary: DiaryEntry? = null,
 ) {
-    val isEmpty get() = events.isEmpty() && todos.isEmpty()
+    val isEmpty get() = events.isEmpty() && todos.isEmpty() && diary == null
 }
 
 class CalendarViewModel(private val app: AppContainer) : ViewModel() {
@@ -42,11 +44,12 @@ class CalendarViewModel(private val app: AppContainer) : ViewModel() {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val items: StateFlow<Map<LocalDate, DayItems>> = window.flatMapLatest { (from, to) ->
-        combine(app.repo.eventsBetween(from, to), app.repo.todosBetween(from, to)) { events, todos ->
+        combine(app.repo.eventsBetween(from, to), app.repo.todosBetween(from, to), app.diary.entriesBetween(from, to)) { events, todos, diary ->
             val byDayEvents = events.groupBy { it.event.localDate }
             val byDayTodos = todos.groupBy { it.localDueDate!! }
-            (byDayEvents.keys + byDayTodos.keys).associateWith {
-                DayItems(byDayEvents[it].orEmpty(), byDayTodos[it].orEmpty())
+            val byDayDiary = diary.associateBy { it.localDate }
+            (byDayEvents.keys + byDayTodos.keys + byDayDiary.keys).associateWith {
+                DayItems(byDayEvents[it].orEmpty(), byDayTodos[it].orEmpty(), byDayDiary[it])
             }
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())

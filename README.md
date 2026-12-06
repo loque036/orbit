@@ -1,7 +1,7 @@
 # Orbit
 
-![Version](https://img.shields.io/badge/version-0.1.0-5B4DC7)
-![Phase](https://img.shields.io/badge/phase-1_of_6-orange)
+![Version](https://img.shields.io/badge/version-0.2.0-5B4DC7)
+![Phase](https://img.shields.io/badge/phase-2_of_6-orange)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
@@ -42,8 +42,26 @@ The app is in English, and switches to **Spanish (Spain)** by itself when the ph
 - Reminders fire at the exact minute, also with the screen off, and come back after a restart or a
   time zone change. Tapping one opens the event or the to-do list.
 
+### Money
+- Record **income** and **expenses** by hand: amount, category, place (or where income came from), date and a reason.
+- Built-in categories (groceries, eating out, transport, rent and bills, leisure...) plus your own, each with a colour.
+- **Repeat every month** for things like rent or a salary: they are added again on the same day each month.
+- **Savings** shown two ways: what you actually saved this month, and what you are expected to have saved at the end
+  of the month if you spend like in recent months. Also your average monthly savings.
+- Spending by category for each month.
+- **Compare months**: income and expenses of the last 6 months as a chart, and any two months side by side,
+  category by category.
+- Currency of your choice (euro by default).
+
+### Diary
+- One entry per day: how the day went (5 moods), what you write and photos.
+- Search through all entries; days with an entry show in the calendar.
+- **Fingerprint lock** (or the phone's screen lock): asked when you open the diary, and again after the app has
+  been in the background for a minute. Turning the lock off also needs your fingerprint.
+
 ### Backup
-- **Create backup** saves all data and settings to one `.zip` file wherever you choose.
+- **Create backup** saves all data, settings and diary photos to one `.zip` file wherever you choose.
+  The file is not encrypted, so keep it somewhere private.
 - **Restore backup** replaces everything with a backup file and restarts the app.
 
 ### Settings
@@ -54,8 +72,8 @@ The app is in English, and switches to **Spanish (Spain)** by itself when the ph
 | Phase | Sections | Status |
 |---|---|---|
 | 1 | Calendar, tags, events with evaluation, to-dos, reminders, backup | ✅ done (v0.1.0) |
-| 2 | Money (income, expenses, savings, month comparison), diary with fingerprint lock | next |
-| 3 | Gym: exercises, weights, set and rest timers, routines, history | planned |
+| 2 | Money (income, expenses, savings, month comparison), diary with fingerprint lock | ✅ done (v0.2.0) |
+| 3 | Gym: exercises, weights, set and rest timers, routines, history | next |
 | 4 | Studies: subjects, courses, documents, colours | planned |
 | 5 | Health: cycle, sleep from Health Connect (Mi Fitness), steps, water, mood, weight, medication | planned |
 | 6 | ChatGPT assistant | on hold |
@@ -94,11 +112,11 @@ Without them the release APK is built unsigned.
 | `app/src/main/java/com/orbit/app/data` | Room database, tables, repository, settings |
 | `app/src/main/java/com/orbit/app/notify` | Reminder scheduling and notifications |
 | `app/src/main/java/com/orbit/app/backup` | Backup and restore |
-| `app/src/main/java/com/orbit/app/ui` | Screens: home, calendar, event editor, to-dos, tags, settings |
+| `app/src/main/java/com/orbit/app/ui` | Screens: home, calendar, event editor, to-dos, tags, money, diary, settings |
 | `app/src/main/res/values-es` | Spanish (Spain) text |
 | `app/schemas` | Database schema history, used for migrations |
 
-Built with Kotlin, Jetpack Compose, Material 3 (1.5, Expressive), Room and Navigation.
+Built with Kotlin, Jetpack Compose, Material 3 (1.5, Expressive), Room, Navigation and AndroidX Biometric.
 
 ## License
 

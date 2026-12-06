@@ -44,6 +44,9 @@ import com.orbit.app.ui.components.EventRow
 import com.orbit.app.ui.components.Fmt
 import com.orbit.app.ui.components.TodoRow
 import com.orbit.app.ui.todo.TodoEditorSheet
+import com.orbit.app.ui.money.LocalCurrency
+import com.orbit.app.ui.money.MoneyFmt
+import com.orbit.app.ui.money.totalsOf
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlinx.coroutines.flow.SharingStarted
@@ -55,16 +58,20 @@ class HomeViewModel(private val app: AppContainer) : ViewModel() {
     val events = app.repo.eventsBetween(today, today.plusDays(7))
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val todos = app.repo.todos.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val money = app.money.transactionsBetween(today.withDayOfMonth(1), today.withDayOfMonth(today.lengthOfMonth()))
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     fun toggle(todo: Todo) {
         app.appScope.launch { app.repo.setTodoDone(todo, !todo.done) }
     }
 }
 
 @Composable
-fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, onOpenCalendar: () -> Unit) {
+fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, onOpenCalendar: () -> Unit, onOpenMoney: () -> Unit) {
     val vm = appViewModel { HomeViewModel(it) }
     val events by vm.events.collectAsStateWithLifecycle()
     val todos by vm.todos.collectAsStateWithLifecycle()
+    val money by vm.money.collectAsStateWithLifecycle()
+    val currency = LocalCurrency.current
     val today = vm.today
     var editingTodo by remember { mutableStateOf<Todo?>(null) }
     var newTodo by rememberSaveable { mutableStateOf(false) }
@@ -113,6 +120,21 @@ fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, 
                 HomeCard(stringResource(R.string.home_pending_todos), stringResource(R.string.see_all), onOpenTodos) {
                     if (pending.isEmpty()) EmptyText(stringResource(R.string.home_no_todos))
                     pending.take(6).forEach { TodoRow(it, onToggle = { vm.toggle(it) }, onClick = { editingTodo = it }) }
+                }
+            }
+            item {
+                val totals = totalsOf(money)
+                HomeCard(stringResource(R.string.home_money), stringResource(R.string.see_all), onOpenMoney) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.money_saved), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(MoneyFmt.format(totals.saved, currency), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text("+" + MoneyFmt.format(totals.income, currency), style = MaterialTheme.typography.bodyMedium)
+                            Text("−" + MoneyFmt.format(totals.expense, currency), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
                 }
             }
             item {
