@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.orbit.app.AppContainer
 import com.orbit.app.R
+import com.orbit.app.container
 import com.orbit.app.data.EventWithTags
 import com.orbit.app.data.Todo
 import com.orbit.app.ui.appViewModel
@@ -66,12 +67,13 @@ class HomeViewModel(private val app: AppContainer) : ViewModel() {
 }
 
 @Composable
-fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, onOpenCalendar: () -> Unit, onOpenMoney: () -> Unit) {
+fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, onOpenCalendar: () -> Unit, onOpenMoney: () -> Unit, onOpenWorkout: () -> Unit) {
     val vm = appViewModel { HomeViewModel(it) }
     val events by vm.events.collectAsStateWithLifecycle()
     val todos by vm.todos.collectAsStateWithLifecycle()
     val money by vm.money.collectAsStateWithLifecycle()
     val currency = LocalCurrency.current
+    val activeWorkout by androidx.compose.ui.platform.LocalContext.current.container.workout.state.collectAsStateWithLifecycle()
     val today = vm.today
     var editingTodo by remember { mutableStateOf<Todo?>(null) }
     var newTodo by rememberSaveable { mutableStateOf(false) }
@@ -110,6 +112,22 @@ fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, 
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            activeWorkout?.let { w ->
+                item {
+                    androidx.compose.material3.Card(
+                        onClick = onOpenWorkout,
+                        shape = MaterialTheme.shapes.extraLarge,
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(Modifier.padding(20.dp)) {
+                            Text(stringResource(R.string.gym_in_progress), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                            Text(w.name + " · " + stringResource(R.string.gym_set_of, w.setNumber, w.current.sets), style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.gym_resume), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
+                        }
+                    }
+                }
+            }
             item {
                 HomeCard(stringResource(R.string.home_today), stringResource(R.string.nav_calendar), onOpenCalendar) {
                     if (todayEvents.isEmpty()) EmptyText(stringResource(R.string.home_nothing_today))

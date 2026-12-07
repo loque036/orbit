@@ -1,7 +1,7 @@
 # Orbit
 
-![Version](https://img.shields.io/badge/version-0.2.0-5B4DC7)
-![Phase](https://img.shields.io/badge/phase-2_of_6-orange)
+![Version](https://img.shields.io/badge/version-0.3.0-5B4DC7)
+![Phase](https://img.shields.io/badge/phase-3_of_6-orange)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
@@ -59,6 +59,19 @@ The app is in English, and switches to **Spanish (Spain)** by itself when the ph
 - **Fingerprint lock** (or the phone's screen lock): asked when you open the diary, and again after the app has
   been in the background for a minute. Turning the lock off also needs your fingerprint.
 
+### Gym
+- **Exercises** with name, category (strength, cardio, core, flexibility, mobility, other), intensity,
+  objective, description, material needed, sets, reps and rest time.
+- **Weight tracking** for exercises that use weight: the kilos of each set are saved, and the next
+  workout starts from the last weight you used.
+- **Workout timer**: start an exercise, start a set (the set timer runs), tap *Finish set* and the
+  rest countdown starts by itself. When the rest is over the phone vibrates and beeps, and a
+  notification tells you even with the screen off. Add 15 s or skip the rest when you want.
+- **Routines**: a list of exercises in order, started with one tap and done set by set.
+- **History** of every workout (sets, time, kilos lifted), recent sets and a chart of the best
+  weight per workout for each exercise. Workouts also show in the calendar, and Home shows the one
+  in progress.
+
 ### Backup
 - **Create backup** saves all data, settings and diary photos to one `.zip` file wherever you choose.
   The file is not encrypted, so keep it somewhere private.
@@ -73,10 +86,17 @@ The app is in English, and switches to **Spanish (Spain)** by itself when the ph
 |---|---|---|
 | 1 | Calendar, tags, events with evaluation, to-dos, reminders, backup | ✅ done (v0.1.0) |
 | 2 | Money (income, expenses, savings, month comparison), diary with fingerprint lock | ✅ done (v0.2.0) |
-| 3 | Gym: exercises, weights, set and rest timers, routines, history | next |
-| 4 | Studies: subjects, courses, documents, colours | planned |
+| 3 | Gym: exercises, weights, set and rest timers, routines, history | ✅ done (v0.3.0) |
+| 4 | Studies: subjects, courses, documents, colours | next |
 | 5 | Health: cycle, sleep from Health Connect (Mi Fitness), steps, water, mood, weight, medication | planned |
 | 6 | ChatGPT assistant | on hold |
+
+## Known issues
+
+To fix once all phases are done:
+
+- **Back animation looks wrong when more than one screen deep** (for example More → Money → Compare,
+  then back). Reported on 2026-12-07.
 
 ## Install
 
@@ -112,7 +132,8 @@ Without them the release APK is built unsigned.
 | `app/src/main/java/com/orbit/app/data` | Room database, tables, repository, settings |
 | `app/src/main/java/com/orbit/app/notify` | Reminder scheduling and notifications |
 | `app/src/main/java/com/orbit/app/backup` | Backup and restore |
-| `app/src/main/java/com/orbit/app/ui` | Screens: home, calendar, event editor, to-dos, tags, money, diary, settings |
+| `app/src/main/java/com/orbit/app/gym` | Workout engine, timer service and rest alarm |
+| `app/src/main/java/com/orbit/app/ui` | Screens: home, calendar, event editor, to-dos, tags, money, diary, gym, settings |
 | `app/src/main/res/values-es` | Spanish (Spain) text |
 | `app/schemas` | Database schema history, used for migrations |
 

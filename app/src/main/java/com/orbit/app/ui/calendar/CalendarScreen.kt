@@ -21,6 +21,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.Today
 import androidx.compose.material3.HorizontalDivider
@@ -73,7 +74,7 @@ fun startOfWeek(date: LocalDate): LocalDate =
     date.with(TemporalAdjusters.previousOrSame(Fmt.firstDayOfWeek()))
 
 @Composable
-fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Unit, onOpenDiary: (LocalDate) -> Unit) {
+fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Unit, onOpenDiary: (LocalDate) -> Unit, onOpenWorkoutSession: (Long) -> Unit) {
     val vm = appViewModel { CalendarViewModel(it) }
     val mode by vm.mode.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
@@ -169,6 +170,7 @@ fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Uni
                         onToggleTodo = vm::toggleTodo,
                         onOpenTodo = { editingTodo = it },
                         onOpenDiary = { onOpenDiary(selected) },
+                        onOpenWorkout = onOpenWorkoutSession,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -332,6 +334,7 @@ fun DayAgenda(
     onToggleTodo: (Todo) -> Unit,
     onOpenTodo: (Todo) -> Unit,
     onOpenDiary: () -> Unit,
+    onOpenWorkout: (Long) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(modifier.fillMaxWidth()) {
@@ -347,6 +350,16 @@ fun DayAgenda(
         items(day.events, key = { "e" + it.event.id }) { EventRow(it, onClick = { onOpenEvent(it.event.id) }) }
         items(day.todos, key = { "t" + it.id }) {
             TodoRow(it, onToggle = { onToggleTodo(it) }, onClick = { onOpenTodo(it) }, showDate = false)
+        }
+        items(day.workouts, key = { "w" + it.id }) { w ->
+            androidx.compose.material3.ListItem(
+                headlineContent = { Text(w.name) },
+                supportingContent = {
+                    Text(stringResource(R.string.calendar_workout, ((w.endedAt ?: System.currentTimeMillis()) - w.startedAt) / 60_000))
+                },
+                leadingContent = { Icon(Icons.Outlined.FitnessCenter, null, tint = MaterialTheme.colorScheme.primary) },
+                modifier = Modifier.clickable { onOpenWorkout(w.id) },
+            )
         }
         if (day.diary != null) item(key = "diary") {
             androidx.compose.material3.ListItem(

@@ -42,6 +42,12 @@ import com.orbit.app.ui.money.MoneyCategoriesScreen
 import com.orbit.app.ui.money.MoneyScreen
 import com.orbit.app.ui.money.RecurringScreen
 import com.orbit.app.ui.event.EventEditorScreen
+import com.orbit.app.ui.gym.ExerciseDetailScreen
+import com.orbit.app.ui.gym.ExerciseEditorScreen
+import com.orbit.app.ui.gym.GymScreen
+import com.orbit.app.ui.gym.RoutineEditorScreen
+import com.orbit.app.ui.gym.SessionDetailScreen
+import com.orbit.app.ui.gym.WorkoutScreen
 import com.orbit.app.ui.home.HomeScreen
 import com.orbit.app.ui.settings.MoreScreen
 import com.orbit.app.ui.settings.SettingsScreen
@@ -104,6 +110,7 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                         onOpenTodos = { nav.switchTab("todo") },
                         onOpenCalendar = { nav.switchTab("calendar") },
                         onOpenMoney = { nav.navigate("money") },
+                        onOpenWorkout = { nav.navigate("gym/workout") { launchSingleTop = true } },
                     )
                 }
                 composable("calendar") {
@@ -111,6 +118,7 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                         onOpenEvent = { id, date -> nav.navigate(eventRoute(id, date)) },
                         onOpenTags = { nav.navigate("tags") },
                         onOpenDiary = { nav.navigate("diary/${it.toEpochDay()}") },
+                        onOpenWorkoutSession = { nav.navigate("gym/session/$it") },
                     )
                 }
                 composable("todo") { TodoScreen() }
@@ -120,6 +128,7 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                         onOpenSettings = { nav.navigate("settings") },
                         onOpenMoney = { nav.navigate("money") },
                         onOpenDiary = { nav.navigate("diary") },
+                        onOpenGym = { nav.navigate("gym") },
                     )
                 }
                 composable(
@@ -150,6 +159,39 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                 composable("money/compare") { CompareScreen(onBack = { nav.popBackStack() }) }
                 composable("money/recurring") { RecurringScreen(onBack = { nav.popBackStack() }) }
                 composable("money/categories") { MoneyCategoriesScreen(onBack = { nav.popBackStack() }) }
+                composable("gym") {
+                    GymScreen(
+                        onBack = { nav.popBackStack() },
+                        onOpenExercise = { nav.navigate("gym/exercise/$it") },
+                        onEditExercise = { nav.navigate("gym/exercise/edit/$it") },
+                        onEditRoutine = { nav.navigate("gym/routine/$it") },
+                        onOpenSession = { nav.navigate("gym/session/$it") },
+                        onOpenWorkout = { nav.navigate("gym/workout") { launchSingleTop = true } },
+                    )
+                }
+                composable("gym/exercise/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->
+                    val id = e.arguments!!.getLong("id")
+                    ExerciseDetailScreen(
+                        id,
+                        onBack = { nav.popBackStack() },
+                        onEdit = { nav.navigate("gym/exercise/edit/$id") },
+                        onOpenWorkout = { nav.navigate("gym/workout") { launchSingleTop = true } },
+                    )
+                }
+                composable("gym/exercise/edit/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->
+                    ExerciseEditorScreen(e.arguments!!.getLong("id"), onClose = { nav.popBackStack() })
+                }
+                composable("gym/routine/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->
+                    RoutineEditorScreen(
+                        e.arguments!!.getLong("id"),
+                        onClose = { nav.popBackStack() },
+                        onOpenWorkout = { nav.navigate("gym/workout") { popUpTo("gym"); launchSingleTop = true } },
+                    )
+                }
+                composable("gym/session/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->
+                    SessionDetailScreen(e.arguments!!.getLong("id"), onBack = { nav.popBackStack() })
+                }
+                composable("gym/workout") { WorkoutScreen(onBack = { nav.popBackStack() }) }
                 composable("diary") {
                     DiaryGate(onBack = { nav.popBackStack() }) {
                         DiaryListScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate("diary/${it.toEpochDay()}") })

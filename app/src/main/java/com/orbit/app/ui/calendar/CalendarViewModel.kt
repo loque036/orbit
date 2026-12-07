@@ -6,6 +6,7 @@ import com.orbit.app.AppContainer
 import com.orbit.app.data.DiaryEntry
 import com.orbit.app.data.EventWithTags
 import com.orbit.app.data.Todo
+import com.orbit.app.data.WorkoutSession
 import java.time.LocalDate
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,8 +27,9 @@ data class DayItems(
     val events: List<EventWithTags> = emptyList(),
     val todos: List<Todo> = emptyList(),
     val diary: DiaryEntry? = null,
+    val workouts: List<WorkoutSession> = emptyList(),
 ) {
-    val isEmpty get() = events.isEmpty() && todos.isEmpty() && diary == null
+    val isEmpty get() = events.isEmpty() && todos.isEmpty() && diary == null && workouts.isEmpty()
 }
 
 class CalendarViewModel(private val app: AppContainer) : ViewModel() {
@@ -44,12 +46,13 @@ class CalendarViewModel(private val app: AppContainer) : ViewModel() {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val items: StateFlow<Map<LocalDate, DayItems>> = window.flatMapLatest { (from, to) ->
-        combine(app.repo.eventsBetween(from, to), app.repo.todosBetween(from, to), app.diary.entriesBetween(from, to)) { events, todos, diary ->
+        combine(app.repo.eventsBetween(from, to), app.repo.todosBetween(from, to), app.diary.entriesBetween(from, to), app.gym.sessionsBetween(from, to)) { events, todos, diary, workouts ->
             val byDayEvents = events.groupBy { it.event.localDate }
             val byDayTodos = todos.groupBy { it.localDueDate!! }
             val byDayDiary = diary.associateBy { it.localDate }
-            (byDayEvents.keys + byDayTodos.keys + byDayDiary.keys).associateWith {
-                DayItems(byDayEvents[it].orEmpty(), byDayTodos[it].orEmpty(), byDayDiary[it])
+            val byDayWorkouts = workouts.groupBy { it.localDate }
+            (byDayEvents.keys + byDayTodos.keys + byDayDiary.keys + byDayWorkouts.keys).associateWith {
+                DayItems(byDayEvents[it].orEmpty(), byDayTodos[it].orEmpty(), byDayDiary[it], byDayWorkouts[it].orEmpty())
             }
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())

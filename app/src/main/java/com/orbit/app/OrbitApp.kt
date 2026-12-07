@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.orbit.app.data.AppDatabase
 import com.orbit.app.data.DiaryRepository
+import com.orbit.app.data.GymRepository
 import com.orbit.app.data.MoneyRepository
 import com.orbit.app.data.Prefs
 import com.orbit.app.data.Repository
@@ -22,10 +23,13 @@ class OrbitApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         Reminders.createChannel(this)
+        com.orbit.app.gym.WorkoutNotifications.createChannels(this)
+        val launchedAt = System.currentTimeMillis()
         container.appScope.launch {
             container.repo.rescheduleAllReminders()
             container.money.ensureDefaultCategories()
             container.money.generateRecurring()
+            container.gym.closeOrphanedSessions(launchedAt)
         }
     }
 }
@@ -35,6 +39,8 @@ class AppContainer(context: Context) {
     val repo = Repository(db, context)
     val money = MoneyRepository(db)
     val diary = DiaryRepository(db, context)
+    val gym = GymRepository(db)
+    val workout by lazy { com.orbit.app.gym.WorkoutEngine(context, this) }
     val prefs = Prefs(context)
     val diaryLock = DiaryLockState()
     /** Scope for writes that must finish even if the screen that started them closes. */
