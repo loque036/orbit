@@ -64,27 +64,18 @@ import kotlinx.coroutines.withContext
 import androidx.compose.runtime.rememberCoroutineScope
 
 @Composable
-fun MoreScreen(onOpenTags: () -> Unit, onOpenSettings: () -> Unit, onOpenMoney: () -> Unit, onOpenDiary: () -> Unit, onOpenGym: () -> Unit, onOpenStudies: () -> Unit) {
+fun MoreScreen(onOpenTags: () -> Unit, onOpenSettings: () -> Unit, onOpenMoney: () -> Unit, onOpenDiary: () -> Unit, onOpenGym: () -> Unit, onOpenStudies: () -> Unit, onOpenHealth: () -> Unit) {
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_more), fontWeight = FontWeight.SemiBold) }) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState())) {
             SectionTitle(stringResource(R.string.more_sections))
             NavItem(Icons.Outlined.AccountBalanceWallet, stringResource(R.string.module_money), onOpenMoney, stringResource(R.string.module_money_hint))
             NavItem(Icons.Outlined.FitnessCenter, stringResource(R.string.module_gym), onOpenGym, stringResource(R.string.module_gym_hint))
             NavItem(Icons.Outlined.School, stringResource(R.string.module_studies), onOpenStudies, stringResource(R.string.module_studies_hint))
+            NavItem(Icons.Outlined.FavoriteBorder, stringResource(R.string.module_health), onOpenHealth, stringResource(R.string.module_health_hint))
             NavItem(Icons.AutoMirrored.Outlined.MenuBook, stringResource(R.string.module_diary), onOpenDiary, stringResource(R.string.module_diary_hint))
             SectionTitle(stringResource(R.string.more_tools))
             NavItem(Icons.AutoMirrored.Outlined.Label, stringResource(R.string.tags), onOpenTags)
             NavItem(Icons.Outlined.Settings, stringResource(R.string.settings), onOpenSettings)
-            SectionTitle(stringResource(R.string.more_coming_soon))
-            listOf(
-                Icons.Outlined.FavoriteBorder to R.string.module_health,
-            ).forEach { (icon, label) ->
-                ListItem(
-                    headlineContent = { Text(stringResource(label)) },
-                    supportingContent = { Text(stringResource(R.string.coming_soon)) },
-                    leadingContent = { Icon(icon, null, tint = MaterialTheme.colorScheme.outline) },
-                )
-            }
         }
     }
 }

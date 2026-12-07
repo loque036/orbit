@@ -81,8 +81,6 @@
     <string name="remove_date">Remove date</string>
     <string name="remove_time">Remove time</string>
     <string name="remind_me">Remind me at that time</string>
-    <string name="more_coming_soon">Coming in the next phases</string>
-    <string name="coming_soon">Coming soon</string>
     <string name="module_studies">Studies</string>
     <string name="module_gym">Gym</string>
     <string name="module_health">Health</string>
@@ -340,4 +338,153 @@
     <string name="studies_delete_document_message">%1$s will be deleted from the app. The original file, if you still have it, isn\'t affected.</string>
     <string name="studies_added_on">Added %1$s</string>
     <string name="studies_in_subject">In %1$s</string>
+
+    <!-- Health -->
+    <string name="module_health_hint">Cycle, sleep, water, weight and medication</string>
+    <string name="health_today">Today</string>
+    <string name="health_water">Water</string>
+    <string name="health_water_of">%1$s of %2$s</string>
+    <string name="health_water_more">Add %1$d ml</string>
+    <string name="health_water_less">Remove a glass</string>
+    <string name="health_water_goal">Daily goal</string>
+    <string name="health_water_glass">One tap adds</string>
+    <string name="health_mood">Mood</string>
+    <string name="health_energy">Energy</string>
+    <string-array name="health_mood_labels">
+        <item>Awful</item><item>Bad</item><item>Okay</item><item>Good</item><item>Great</item>
+    </string-array>
+    <string-array name="health_energy_labels">
+        <item>Drained</item><item>Low</item><item>Fine</item><item>Good</item><item>Full</item>
+    </string-array>
+    <string-array name="health_sleep_quality_labels">
+        <item>Awful</item><item>Bad</item><item>Okay</item><item>Good</item><item>Great</item>
+    </string-array>
+    <string name="health_symptoms">Symptoms</string>
+    <string name="health_symptom_cramps">Cramps</string>
+    <string name="health_symptom_headache">Headache</string>
+    <string name="health_symptom_bloating">Bloating</string>
+    <string name="health_symptom_back_pain">Back pain</string>
+    <string name="health_symptom_tiredness">Tiredness</string>
+    <string name="health_symptom_acne">Acne</string>
+    <string name="health_symptom_nausea">Nausea</string>
+    <string name="health_symptom_breast_tenderness">Tender breasts</string>
+    <string name="health_symptom_cravings">Cravings</string>
+    <string name="health_symptom_bad_sleep">Bad sleep</string>
+    <string name="health_manage">Manage</string>
+    <string name="health_medications">Medication</string>
+    <string name="health_no_medications">No medication or supplements yet. Add them to get a reminder at each time.</string>
+    <string name="health_med_new">New medication</string>
+    <string name="health_med_edit">Edit medication</string>
+    <string name="health_med_name">Name</string>
+    <string name="health_med_dose">Dose (optional)</string>
+    <string name="health_med_times">Remind me at</string>
+    <string name="health_med_add_time">Add time</string>
+    <string name="health_med_no_times">No reminder</string>
+    <string name="health_med_delete_title">Delete medication?</string>
+    <string name="health_med_delete_message">%1$s and its reminders will be deleted.</string>
+    <string name="health_med_channel">Medication reminders</string>
+    <string name="health_med_notif_title">Time for %1$s</string>
+    <string name="health_med_mark_taken">Mark as taken</string>
+    <string name="health_cycle">Cycle</string>
+    <string name="health_open_calendar">Open</string>
+    <string name="health_cycle_none">Log the first day of your period to start predictions.</string>
+    <string name="health_period_log_today">Period started today</string>
+    <string name="health_period_unlog_today">No period today</string>
+    <string name="health_period_day">Period, day %1$d</string>
+    <string name="health_period_expected_today">Period expected today</string>
+    <plurals name="health_period_in">
+        <item quantity="one">Period in %d day</item>
+        <item quantity="other">Period in %d days</item>
+    </plurals>
+    <plurals name="health_period_late">
+        <item quantity="one">Period %d day late</item>
+        <item quantity="other">Period %d days late</item>
+    </plurals>
+    <string name="health_cycle_day">Cycle day %1$d</string>
+    <string name="health_fertile_now">Fertile window now</string>
+    <string name="health_fertile_from">Fertile window from %1$s</string>
+    <string name="health_prev_month">Previous month</string>
+    <string name="health_next_month">Next month</string>
+    <string name="health_period_on_day">Period</string>
+    <string name="health_period_expected">Period expected</string>
+    <string name="health_fertile_day">Fertile window</string>
+    <string name="health_ovulation_day">Likely ovulation</string>
+    <string name="health_flow">Flow</string>
+    <string name="health_flow_light">Light</string>
+    <string name="health_flow_medium">Medium</string>
+    <string name="health_flow_heavy">Heavy</string>
+    <string name="health_legend_period">Period</string>
+    <string name="health_legend_expected">Expected</string>
+    <string name="health_legend_fertile">Fertile</string>
+    <string name="health_cycle_stats">Your averages</string>
+    <string name="health_avg_cycle">Cycle length</string>
+    <string name="health_avg_period">Period length</string>
+    <string name="health_cycle_default_note">Using a typical 28-day cycle until you have logged two periods. Predictions are an estimate, not a contraceptive method.</string>
+    <string name="health_cycle_history">Past periods</string>
+    <plurals name="health_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="health_period_length">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="health_cycle_length">
+        <item quantity="one">cycle of %d day</item>
+        <item quantity="other">cycle of %d days</item>
+    </plurals>
+    <string name="health_sleep">Sleep</string>
+    <string name="health_sleep_none">No sleep logged yet.</string>
+    <string name="health_sleep_none_connected">No sleep in Health Connect yet. Check that Mi Fitness shares sleep with it.</string>
+    <string name="health_sleep_hc_hint">Connect Health Connect to bring in sleep from Mi Fitness, or log nights by hand.</string>
+    <string name="health_sleep_14">Last 14 nights</string>
+    <string name="health_sleep_avg">Average %1$s</string>
+    <string name="health_sleep_nights">Nights</string>
+    <string name="health_sleep_log">Log sleep</string>
+    <string name="health_sleep_woke_on">Woke up %1$s</string>
+    <string name="health_sleep_bed">Bed %1$s</string>
+    <string name="health_sleep_wake">Up %1$s</string>
+    <string name="health_sleep_quality">How did you sleep?</string>
+    <string name="health_sleep_delete">Delete this night?</string>
+    <string name="health_source_hc">Health Connect</string>
+    <string name="health_source_manual">Logged by hand</string>
+    <string name="health_h_min">%1$d h %2$02d min</string>
+    <string name="health_min">%1$d min</string>
+    <string name="health_activity">Activity</string>
+    <string name="health_activity_connect">Steps and heart rate come from Mi Fitness through Health Connect.</string>
+    <string name="health_steps_today">steps today</string>
+    <string name="health_bpm">%1$d bpm</string>
+    <string name="health_bpm_range">heart rate today, %1$d–%2$d</string>
+    <string name="health_weight">Weight</string>
+    <string name="health_weight_none">No weight logged yet.</string>
+    <string name="health_weight_change_30">%1$s in 30 days</string>
+    <string name="health_weight_log">Log weight</string>
+    <string name="health_weight_kg">Weight (kg)</string>
+    <string name="health_weight_history">History</string>
+    <string name="health_weight_delete">Delete this weight?</string>
+    <string name="health_connect_title">Health Connect and settings</string>
+    <string name="health_connect_button">Connect Health Connect</string>
+    <string name="health_hc_connected">Connected: Orbit can read sleep, steps and heart rate</string>
+    <string name="health_hc_partly">Connected, but not everything is allowed</string>
+    <string name="health_hc_not_connected">Not connected yet</string>
+    <string name="health_hc_not_installed">Health Connect isn\'t installed on this phone</string>
+    <string name="health_hc_update">Health Connect needs an update</string>
+    <string name="health_hc_install">Get Health Connect</string>
+    <string name="health_hc_get_update">Update Health Connect</string>
+    <string name="health_hc_open">Open Health Connect</string>
+    <string name="health_hc_cannot_open">Couldn\'t open Health Connect</string>
+    <string name="health_mi_title">Getting data from Mi Fitness</string>
+    <string name="health_mi_steps">1. Open Mi Fitness and go to Profile.\n2. Find Health Connect (in some versions it is under Third-party data or Connected apps) and turn it on.\n3. Allow Mi Fitness to write Sleep, Steps and Heart rate.\n4. Come back here and tap Connect Health Connect, then allow Orbit to read them.\n5. Open Mi Fitness now and then so it syncs your band; Orbit shows the new data the next time you open Health.</string>
+    <string name="health_mi_note">Orbit only reads from Health Connect and never sends anything anywhere. Health Connect gives apps the data from up to 30 days before they were first connected. If sleep never shows up, your version of Mi Fitness may not share it; you can log nights by hand.</string>
+    <string name="health_privacy_title">Orbit and your health data</string>
+    <string name="health_privacy_body">Orbit reads sleep, steps and heart rate from Health Connect to show them in the Health section. The data stays on this phone: Orbit has no internet access, no account and no ads, and it never writes to Health Connect or shares the data with anyone. You can remove Orbit\'s access at any time in Health Connect.</string>
+    <string name="calendar_cycle_period">Period</string>
+    <string name="calendar_cycle_expected">Period expected</string>
+    <string name="calendar_cycle_fertile">Fertile window</string>
+    <string name="calendar_cycle_ovulation">Likely ovulation</string>
+    <string name="home_health">Health today</string>
+    <plurals name="home_meds_due">
+        <item quantity="one">%d dose left today</item>
+        <item quantity="other">%d doses left today</item>
+    </plurals>
 </resources>

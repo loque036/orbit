@@ -52,6 +52,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
+import androidx.compose.material.icons.filled.Add
 import kotlinx.coroutines.launch
 
 class HomeViewModel(private val app: AppContainer) : ViewModel() {
@@ -67,7 +68,7 @@ class HomeViewModel(private val app: AppContainer) : ViewModel() {
 }
 
 @Composable
-fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, onOpenCalendar: () -> Unit, onOpenMoney: () -> Unit, onOpenWorkout: () -> Unit) {
+fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, onOpenCalendar: () -> Unit, onOpenMoney: () -> Unit, onOpenWorkout: () -> Unit, onOpenHealth: () -> Unit = {}) {
     val vm = appViewModel { HomeViewModel(it) }
     val events by vm.events.collectAsStateWithLifecycle()
     val todos by vm.todos.collectAsStateWithLifecycle()
@@ -155,6 +156,7 @@ fun HomeScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTodos: () -> Unit, 
                     }
                 }
             }
+            item { HealthHomeCard(today, onOpenHealth) }
             item {
                 HomeCard(stringResource(R.string.home_upcoming), null, null) {
                     if (upcoming.isEmpty()) EmptyText(stringResource(R.string.home_no_upcoming))
@@ -190,6 +192,41 @@ private fun HomeCard(title: String, action: String?, onAction: (() -> Unit)?, co
             }
             content()
             Spacer(Modifier.height(4.dp))
+        }
+    }
+}
+
+@Composable
+private fun HealthHomeCard(today: LocalDate, onOpenHealth: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val app = context.container
+    val day by app.health.day(today).collectAsStateWithLifecycle(initialValue = null)
+    val goal by app.prefs.waterGoalMl.collectAsStateWithLifecycle()
+    val glass by app.prefs.glassMl.collectAsStateWithLifecycle()
+    val cycle by app.health.cycle.collectAsStateWithLifecycle(initialValue = null)
+    val meds by app.health.medications.collectAsStateWithLifecycle(initialValue = emptyList())
+    val doses by app.health.doses(today).collectAsStateWithLifecycle(initialValue = emptyList())
+    val water = day?.waterMl ?: 0
+    val due = meds.filter { it.active }.sumOf { it.minutes.size } - doses.size
+    HomeCard(stringResource(R.string.home_health), stringResource(R.string.see_all), onOpenHealth) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.health_water), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.health_water_of, com.orbit.app.ui.health.formatLitres(water), com.orbit.app.ui.health.formatLitres(goal)),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                )
+            }
+            androidx.compose.material3.FilledTonalIconButton(onClick = { app.appScope.launch { app.health.addWater(today, glass) } }) {
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Add, stringResource(R.string.health_water_more, glass))
+            }
+        }
+        val lines = buildList {
+            cycle?.takeIf { it.periods.isNotEmpty() }?.let { add(com.orbit.app.ui.health.cycleHeadline(it, today)) }
+            if (due > 0) add(androidx.compose.ui.res.pluralStringResource(R.plurals.home_meds_due, due, due))
+        }
+        lines.forEach {
+            Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp))
         }
     }
 }

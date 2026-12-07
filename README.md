@@ -1,7 +1,7 @@
 # Orbit
 
-![Version](https://img.shields.io/badge/version-0.4.0-5B4DC7)
-![Phase](https://img.shields.io/badge/phase-4_of_6-orange)
+![Version](https://img.shields.io/badge/version-0.5.0-5B4DC7)
+![Phase](https://img.shields.io/badge/phase-5_of_6-orange)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
@@ -80,6 +80,21 @@ The app is in English, and switches to **Spanish (Spain)** by itself when the ph
   backups.
 - Tap a document to open it in the phone's own viewer, or share, rename or delete it from its menu.
 
+### Health
+- **Today**: water with a goal (+ / − one glass), mood and energy from 1 to 5, and symptoms
+  (cramps, headache, bloating, tiredness...).
+- **Menstrual cycle**: mark period days and flow on a month calendar. Orbit works out your average
+  cycle and period length and predicts the next period, the fertile window and ovulation. Predicted
+  days also show in the main calendar. Predictions are estimates, not medical or contraceptive advice.
+- **Sleep**: read from **Health Connect** (for example from a Mi Band through Mi Fitness), or
+  logged by hand with a quality score. Chart of the last 14 nights.
+- **Activity**: steps and heart rate from Health Connect, when another app writes them there.
+- **Weight** log with a chart.
+- **Medication**: name, dose and times of day, with an exact-time reminder for each dose and a
+  *Mark as taken* button in the notification.
+- Health Connect access is **read-only** (sleep, steps, heart rate) and you choose what to allow.
+  Nothing is written back or sent anywhere. Home shows water, the cycle and doses left today.
+
 ### Backup
 - **Create backup** saves all data, settings and diary photos to one `.zip` file wherever you choose.
   The file is not encrypted, so keep it somewhere private.
@@ -96,7 +111,7 @@ The app is in English, and switches to **Spanish (Spain)** by itself when the ph
 | 2 | Money (income, expenses, savings, month comparison), diary with fingerprint lock | ✅ done (v0.2.0) |
 | 3 | Gym: exercises, weights, set and rest timers, routines, history | ✅ done (v0.3.0) |
 | 4 | Studies: subjects, courses, documents, colours | ✅ done (v0.4.0) |
-| 5 | Health: cycle, sleep from Health Connect (Mi Fitness), steps, water, mood, weight, medication | next |
+| 5 | Health: cycle, sleep from Health Connect (Mi Fitness), steps, water, mood, weight, medication | ✅ done (v0.5.0) |
 | 6 | ChatGPT assistant | on hold |
 
 ## Known issues
@@ -141,11 +156,12 @@ Without them the release APK is built unsigned.
 | `app/src/main/java/com/orbit/app/notify` | Reminder scheduling and notifications |
 | `app/src/main/java/com/orbit/app/backup` | Backup and restore |
 | `app/src/main/java/com/orbit/app/gym` | Workout engine, timer service and rest alarm |
-| `app/src/main/java/com/orbit/app/ui` | Screens: home, calendar, event editor, to-dos, tags, money, diary, gym, studies, settings |
+| `app/src/main/java/com/orbit/app/health` | Health Connect reader, medication reminders, privacy screen |
+| `app/src/main/java/com/orbit/app/ui` | Screens: home, calendar, event editor, to-dos, tags, money, diary, gym, studies, health, settings |
 | `app/src/main/res/values-es` | Spanish (Spain) text |
 | `app/schemas` | Database schema history, used for migrations |
 
-Built with Kotlin, Jetpack Compose, Material 3 (1.5, Expressive), Room, Navigation and AndroidX Biometric.
+Built with Kotlin, Jetpack Compose, Material 3 (1.5, Expressive), Room, Navigation, AndroidX Biometric and Health Connect.
 
 ## License
 

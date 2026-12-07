@@ -24,9 +24,11 @@ class OrbitApp : Application() {
         container = AppContainer(this)
         Reminders.createChannel(this)
         com.orbit.app.gym.WorkoutNotifications.createChannels(this)
+        com.orbit.app.health.MedReminders.createChannel(this)
         val launchedAt = System.currentTimeMillis()
         container.appScope.launch {
             container.repo.rescheduleAllReminders()
+            container.health.rescheduleMedications()
             container.money.ensureDefaultCategories()
             container.money.generateRecurring()
             container.gym.closeOrphanedSessions(launchedAt)
@@ -42,6 +44,8 @@ class AppContainer(context: Context) {
     val diary = DiaryRepository(db, context)
     val gym = GymRepository(db)
     val studies = com.orbit.app.data.StudiesRepository(context, db)
+    val health = com.orbit.app.data.HealthRepository(context, db)
+    val healthConnect = com.orbit.app.health.HealthConnectSource(context)
     val workout by lazy { com.orbit.app.gym.WorkoutEngine(context, this) }
     val prefs = Prefs(context)
     val diaryLock = DiaryLockState()

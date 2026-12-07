@@ -79,8 +79,6 @@
     <string name="remove_date">Quitar fecha</string>
     <string name="remove_time">Quitar hora</string>
     <string name="remind_me">Avisarme a esa hora</string>
-    <string name="more_coming_soon">Llegará en las próximas fases</string>
-    <string name="coming_soon">Próximamente</string>
     <string name="module_studies">Estudios</string>
     <string name="module_gym">Gimnasio</string>
     <string name="module_health">Salud</string>
@@ -343,4 +341,159 @@
     <string name="studies_delete_document_message">Se eliminará %1$s de la aplicación. El archivo original, si aún lo tienes, no se ve afectado.</string>
     <string name="studies_added_on">Añadido el %1$s</string>
     <string name="studies_in_subject">En %1$s</string>
+
+    <!-- Salud -->
+    <string name="module_health_hint">Ciclo, sueño, agua, peso y medicación</string>
+    <string name="health_today">Hoy</string>
+    <string name="health_water">Agua</string>
+    <string name="health_water_of">%1$s de %2$s</string>
+    <string name="health_water_more">Añadir %1$d ml</string>
+    <string name="health_water_less">Quitar un vaso</string>
+    <string name="health_water_goal">Objetivo diario</string>
+    <string name="health_water_glass">Cada toque añade</string>
+    <string name="health_mood">Ánimo</string>
+    <string name="health_energy">Energía</string>
+    <string-array name="health_mood_labels">
+        <item>Fatal</item><item>Mal</item><item>Normal</item><item>Bien</item><item>Genial</item>
+    </string-array>
+    <string-array name="health_energy_labels">
+        <item>Agotada</item><item>Baja</item><item>Normal</item><item>Buena</item><item>A tope</item>
+    </string-array>
+    <string-array name="health_sleep_quality_labels">
+        <item>Fatal</item><item>Mal</item><item>Normal</item><item>Bien</item><item>Genial</item>
+    </string-array>
+    <string name="health_symptoms">Síntomas</string>
+    <string name="health_symptom_cramps">Calambres</string>
+    <string name="health_symptom_headache">Dolor de cabeza</string>
+    <string name="health_symptom_bloating">Hinchazón</string>
+    <string name="health_symptom_back_pain">Dolor de espalda</string>
+    <string name="health_symptom_tiredness">Cansancio</string>
+    <string name="health_symptom_acne">Acné</string>
+    <string name="health_symptom_nausea">Náuseas</string>
+    <string name="health_symptom_breast_tenderness">Pecho sensible</string>
+    <string name="health_symptom_cravings">Antojos</string>
+    <string name="health_symptom_bad_sleep">Dormir mal</string>
+    <string name="health_manage">Gestionar</string>
+    <string name="health_medications">Medicación</string>
+    <string name="health_no_medications">Aún no hay medicación ni suplementos. Añádelos para recibir un aviso a cada hora.</string>
+    <string name="health_med_new">Nueva medicación</string>
+    <string name="health_med_edit">Editar medicación</string>
+    <string name="health_med_name">Nombre</string>
+    <string name="health_med_dose">Dosis (opcional)</string>
+    <string name="health_med_times">Avisarme a las</string>
+    <string name="health_med_add_time">Añadir hora</string>
+    <string name="health_med_no_times">Sin aviso</string>
+    <string name="health_med_delete_title">¿Eliminar la medicación?</string>
+    <string name="health_med_delete_message">Se eliminarán %1$s y sus avisos.</string>
+    <string name="health_med_channel">Avisos de medicación</string>
+    <string name="health_med_notif_title">Hora de %1$s</string>
+    <string name="health_med_mark_taken">Marcar como tomada</string>
+    <string name="health_cycle">Ciclo</string>
+    <string name="health_open_calendar">Abrir</string>
+    <string name="health_cycle_none">Registra el primer día de tu regla para empezar las predicciones.</string>
+    <string name="health_period_log_today">Hoy me ha bajado la regla</string>
+    <string name="health_period_unlog_today">Hoy no tengo la regla</string>
+    <string name="health_period_day">Regla, día %1$d</string>
+    <string name="health_period_expected_today">Regla prevista para hoy</string>
+    <plurals name="health_period_in">
+        <item quantity="one">Regla en %d día</item>
+        <item quantity="many">Regla en %d días</item>
+        <item quantity="other">Regla en %d días</item>
+    </plurals>
+    <plurals name="health_period_late">
+        <item quantity="one">La regla se retrasa %d día</item>
+        <item quantity="many">La regla se retrasa %d días</item>
+        <item quantity="other">La regla se retrasa %d días</item>
+    </plurals>
+    <string name="health_cycle_day">Día %1$d del ciclo</string>
+    <string name="health_fertile_now">Ventana fértil ahora</string>
+    <string name="health_fertile_from">Ventana fértil desde el %1$s</string>
+    <string name="health_prev_month">Mes anterior</string>
+    <string name="health_next_month">Mes siguiente</string>
+    <string name="health_period_on_day">Regla</string>
+    <string name="health_period_expected">Regla prevista</string>
+    <string name="health_fertile_day">Ventana fértil</string>
+    <string name="health_ovulation_day">Ovulación probable</string>
+    <string name="health_flow">Flujo</string>
+    <string name="health_flow_light">Ligero</string>
+    <string name="health_flow_medium">Medio</string>
+    <string name="health_flow_heavy">Abundante</string>
+    <string name="health_legend_period">Regla</string>
+    <string name="health_legend_expected">Prevista</string>
+    <string name="health_legend_fertile">Fértil</string>
+    <string name="health_cycle_stats">Tus medias</string>
+    <string name="health_avg_cycle">Duración del ciclo</string>
+    <string name="health_avg_period">Duración de la regla</string>
+    <string name="health_cycle_default_note">Se usa un ciclo típico de 28 días hasta que registres dos reglas. Las predicciones son una estimación, no un método anticonceptivo.</string>
+    <string name="health_cycle_history">Reglas anteriores</string>
+    <plurals name="health_days">
+        <item quantity="one">%d día</item>
+        <item quantity="many">%d días</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <plurals name="health_period_length">
+        <item quantity="one">%d día</item>
+        <item quantity="many">%d días</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <plurals name="health_cycle_length">
+        <item quantity="one">ciclo de %d día</item>
+        <item quantity="many">ciclo de %d días</item>
+        <item quantity="other">ciclo de %d días</item>
+    </plurals>
+    <string name="health_sleep">Sueño</string>
+    <string name="health_sleep_none">Aún no hay sueño registrado.</string>
+    <string name="health_sleep_none_connected">Aún no hay sueño en Health Connect. Comprueba que Mi Fitness lo comparte.</string>
+    <string name="health_sleep_hc_hint">Conecta Health Connect para traer el sueño de Mi Fitness, o registra las noches a mano.</string>
+    <string name="health_sleep_14">Últimas 14 noches</string>
+    <string name="health_sleep_avg">Media de %1$s</string>
+    <string name="health_sleep_nights">Noches</string>
+    <string name="health_sleep_log">Registrar sueño</string>
+    <string name="health_sleep_woke_on">Me desperté el %1$s</string>
+    <string name="health_sleep_bed">Cama %1$s</string>
+    <string name="health_sleep_wake">En pie %1$s</string>
+    <string name="health_sleep_quality">¿Qué tal dormiste?</string>
+    <string name="health_sleep_delete">¿Eliminar esta noche?</string>
+    <string name="health_source_hc">Health Connect</string>
+    <string name="health_source_manual">Registrado a mano</string>
+    <string name="health_h_min">%1$d h %2$02d min</string>
+    <string name="health_min">%1$d min</string>
+    <string name="health_activity">Actividad</string>
+    <string name="health_activity_connect">Los pasos y el pulso vienen de Mi Fitness a través de Health Connect.</string>
+    <string name="health_steps_today">pasos hoy</string>
+    <string name="health_bpm">%1$d ppm</string>
+    <string name="health_bpm_range">pulso de hoy, %1$d–%2$d</string>
+    <string name="health_weight">Peso</string>
+    <string name="health_weight_none">Aún no hay peso registrado.</string>
+    <string name="health_weight_change_30">%1$s en 30 días</string>
+    <string name="health_weight_log">Registrar peso</string>
+    <string name="health_weight_kg">Peso (kg)</string>
+    <string name="health_weight_history">Historial</string>
+    <string name="health_weight_delete">¿Eliminar este peso?</string>
+    <string name="health_connect_title">Health Connect y ajustes</string>
+    <string name="health_connect_button">Conectar Health Connect</string>
+    <string name="health_hc_connected">Conectado: Orbit puede leer el sueño, los pasos y el pulso</string>
+    <string name="health_hc_partly">Conectado, pero no todo está permitido</string>
+    <string name="health_hc_not_connected">Aún no está conectado</string>
+    <string name="health_hc_not_installed">Health Connect no está instalado en este teléfono</string>
+    <string name="health_hc_update">Health Connect necesita una actualización</string>
+    <string name="health_hc_install">Instalar Health Connect</string>
+    <string name="health_hc_get_update">Actualizar Health Connect</string>
+    <string name="health_hc_open">Abrir Health Connect</string>
+    <string name="health_hc_cannot_open">No se ha podido abrir Health Connect</string>
+    <string name="health_mi_title">Traer los datos de Mi Fitness</string>
+    <string name="health_mi_steps">1. Abre Mi Fitness y ve a Perfil.\n2. Busca Health Connect (en algunas versiones está en Datos de terceros o Aplicaciones conectadas) y actívalo.\n3. Permite que Mi Fitness escriba Sueño, Pasos y Frecuencia cardiaca.\n4. Vuelve aquí, pulsa Conectar Health Connect y permite que Orbit los lea.\n5. Abre Mi Fitness de vez en cuando para que sincronice la pulsera; Orbit muestra los datos nuevos la próxima vez que abras Salud.</string>
+    <string name="health_mi_note">Orbit solo lee de Health Connect y nunca envía nada a ningún sitio. Health Connect da a las aplicaciones los datos de hasta 30 días antes de conectarlas por primera vez. Si el sueño nunca aparece, puede que tu versión de Mi Fitness no lo comparta; puedes registrar las noches a mano.</string>
+    <string name="health_privacy_title">Orbit y tus datos de salud</string>
+    <string name="health_privacy_body">Orbit lee el sueño, los pasos y el pulso de Health Connect para mostrarlos en la sección Salud. Los datos se quedan en este teléfono: Orbit no tiene acceso a internet, ni cuenta, ni anuncios, y nunca escribe en Health Connect ni comparte los datos con nadie. Puedes quitarle el acceso a Orbit cuando quieras desde Health Connect.</string>
+    <string name="calendar_cycle_period">Regla</string>
+    <string name="calendar_cycle_expected">Regla prevista</string>
+    <string name="calendar_cycle_fertile">Ventana fértil</string>
+    <string name="calendar_cycle_ovulation">Ovulación probable</string>
+    <string name="home_health">Salud hoy</string>
+    <plurals name="home_meds_due">
+        <item quantity="one">Queda %d toma hoy</item>
+        <item quantity="many">Quedan %d tomas hoy</item>
+        <item quantity="other">Quedan %d tomas hoy</item>
+    </plurals>
 </resources>

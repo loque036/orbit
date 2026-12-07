@@ -19,11 +19,13 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.Today
+import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -74,11 +76,12 @@ fun startOfWeek(date: LocalDate): LocalDate =
     date.with(TemporalAdjusters.previousOrSame(Fmt.firstDayOfWeek()))
 
 @Composable
-fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Unit, onOpenDiary: (LocalDate) -> Unit, onOpenWorkoutSession: (Long) -> Unit) {
+fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Unit, onOpenDiary: (LocalDate) -> Unit, onOpenWorkoutSession: (Long) -> Unit, onOpenCycle: () -> Unit = {}) {
     val vm = appViewModel { CalendarViewModel(it) }
     val mode by vm.mode.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
     val items by vm.items.collectAsStateWithLifecycle()
+    val cycle by vm.cycle.collectAsStateWithLifecycle()
     val today = remember { LocalDate.now() }
     val scope = rememberCoroutineScope()
 
@@ -160,7 +163,7 @@ fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Uni
                     HorizontalPager(state = pager, beyondViewportPageCount = 1, verticalAlignment = Alignment.Top) { page ->
                         val month = YearMonth.from(today).plusMonths((page - START_PAGE).toLong())
                         LaunchedEffect(month) { vm.ensureLoaded(month.atDay(1).minusDays(7), month.atEndOfMonth().plusDays(7)) }
-                        MonthGrid(month, selected, today, items, onSelect = { vm.selected.value = it })
+                        MonthGrid(month, selected, today, items, cycle, onSelect = { vm.selected.value = it })
                     }
                     HorizontalDivider(Modifier.padding(top = 4.dp))
                     DayAgenda(
@@ -171,6 +174,8 @@ fun CalendarScreen(onOpenEvent: (Long, LocalDate) -> Unit, onOpenTags: () -> Uni
                         onOpenTodo = { editingTodo = it },
                         onOpenDiary = { onOpenDiary(selected) },
                         onOpenWorkout = onOpenWorkoutSession,
+                        cycleKind = cycle?.kindOf(selected),
+                        onOpenCycle = onOpenCycle,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -224,6 +229,7 @@ private fun MonthGrid(
     selected: LocalDate,
     today: LocalDate,
     items: Map<LocalDate, DayItems>,
+    cycle: com.orbit.app.data.CycleInfo?,
     onSelect: (LocalDate) -> Unit,
 ) {
     val firstDow = Fmt.firstDayOfWeek()
@@ -254,6 +260,7 @@ private fun MonthGrid(
                         isToday = date == today,
                         isSelected = date == selected,
                         day = items[date],
+                        cycleKind = cycle?.kindOf(date),
                         onClick = { onSelect(date) },
                         modifier = Modifier.weight(1f),
                     )
@@ -270,6 +277,7 @@ private fun DayCell(
     isToday: Boolean,
     isSelected: Boolean,
     day: DayItems?,
+    cycleKind: com.orbit.app.data.CycleDayKind?,
     onClick: () -> Unit,
     modifier: Modifier,
 ) {
@@ -308,7 +316,7 @@ private fun DayCell(
                 },
             )
         }
-        Spacer(Modifier.height(2.dp))
+        CycleMarker(cycleKind, inMonth)
         if (day != null && !day.isEmpty) {
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 val dots = day.events.take(3).map { ev -> ev.tags.firstOrNull()?.let { Color(it.color) } ?: colors.primary }
@@ -335,6 +343,8 @@ fun DayAgenda(
     onOpenTodo: (Todo) -> Unit,
     onOpenDiary: () -> Unit,
     onOpenWorkout: (Long) -> Unit = {},
+    cycleKind: com.orbit.app.data.CycleDayKind? = null,
+    onOpenCycle: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(modifier.fillMaxWidth()) {
@@ -346,7 +356,24 @@ fun DayAgenda(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
             )
         }
-        if (day.isEmpty) item { EmptyText(stringResource(R.string.nothing_planned)) }
+        cycleKind?.let { kind ->
+            item(key = "cycle") {
+                val color = if (kind == com.orbit.app.data.CycleDayKind.PERIOD || kind == com.orbit.app.data.CycleDayKind.PREDICTED_PERIOD) com.orbit.app.ui.health.CycleColors.period() else com.orbit.app.ui.health.CycleColors.fertile()
+                androidx.compose.material3.ListItem(
+                    headlineContent = {
+                        Text(stringResource(when (kind) {
+                            com.orbit.app.data.CycleDayKind.PERIOD -> R.string.calendar_cycle_period
+                            com.orbit.app.data.CycleDayKind.PREDICTED_PERIOD -> R.string.calendar_cycle_expected
+                            com.orbit.app.data.CycleDayKind.FERTILE -> R.string.calendar_cycle_fertile
+                            com.orbit.app.data.CycleDayKind.OVULATION -> R.string.calendar_cycle_ovulation
+                        }))
+                    },
+                    leadingContent = { Icon(Icons.Outlined.WaterDrop, null, tint = color) },
+                    modifier = Modifier.clickable(onClick = onOpenCycle),
+                )
+            }
+        }
+        if (day.isEmpty && cycleKind == null) item { EmptyText(stringResource(R.string.nothing_planned)) }
         items(day.events, key = { "e" + it.event.id }) { EventRow(it, onClick = { onOpenEvent(it.event.id) }) }
         items(day.todos, key = { "t" + it.id }) {
             TodoRow(it, onToggle = { onToggleTodo(it) }, onClick = { onOpenTodo(it) }, showDate = false)
@@ -370,4 +397,23 @@ fun DayAgenda(
         }
         item { Spacer(Modifier.height(96.dp)) }
     }
+}
+
+/** A short bar under the day number: solid for a logged period, faint for an expected one, teal when fertile. */
+@Composable
+private fun CycleMarker(kind: com.orbit.app.data.CycleDayKind?, inMonth: Boolean) {
+    val period = com.orbit.app.ui.health.CycleColors.period()
+    val fertile = com.orbit.app.ui.health.CycleColors.fertile()
+    val color = when (kind) {
+        com.orbit.app.data.CycleDayKind.PERIOD -> period
+        com.orbit.app.data.CycleDayKind.PREDICTED_PERIOD -> period.copy(alpha = 0.4f)
+        com.orbit.app.data.CycleDayKind.FERTILE, com.orbit.app.data.CycleDayKind.OVULATION -> fertile
+        null -> Color.Transparent
+    }
+    Box(
+        Modifier
+            .padding(vertical = 1.dp)
+            .size(width = 16.dp, height = 3.dp)
+            .background(if (inMonth) color else color.copy(alpha = color.alpha * 0.4f), RoundedCornerShape(2.dp))
+    )
 }

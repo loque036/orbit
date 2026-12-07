@@ -34,6 +34,24 @@ class Prefs(context: Context) {
         _diaryLock.value = enabled
     }
 
+    private val _waterGoalMl = MutableStateFlow(sp.getInt("water_goal_ml", 2000))
+    /** Daily water goal in millilitres. */
+    val waterGoalMl: StateFlow<Int> = _waterGoalMl
+
+    private val _glassMl = MutableStateFlow(sp.getInt("glass_ml", 250))
+    /** How much one tap on "+ glass" adds. */
+    val glassMl: StateFlow<Int> = _glassMl
+
+    fun setWaterGoal(ml: Int) {
+        sp.edit { putInt("water_goal_ml", ml) }
+        _waterGoalMl.value = ml
+    }
+
+    fun setGlass(ml: Int) {
+        sp.edit { putInt("glass_ml", ml) }
+        _glassMl.value = ml
+    }
+
     var askedNotificationPermission: Boolean
         get() = sp.getBoolean("asked_notifications", false)
         set(value) = sp.edit { putBoolean("asked_notifications", value) }

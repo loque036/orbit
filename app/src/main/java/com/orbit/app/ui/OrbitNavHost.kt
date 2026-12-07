@@ -48,6 +48,12 @@ import com.orbit.app.ui.gym.GymScreen
 import com.orbit.app.ui.gym.RoutineEditorScreen
 import com.orbit.app.ui.gym.SessionDetailScreen
 import com.orbit.app.ui.gym.WorkoutScreen
+import com.orbit.app.ui.health.CycleScreen
+import com.orbit.app.ui.health.HealthConnectScreen
+import com.orbit.app.ui.health.HealthScreen
+import com.orbit.app.ui.health.MedicationsScreen
+import com.orbit.app.ui.health.SleepScreen
+import com.orbit.app.ui.health.WeightScreen
 import com.orbit.app.ui.studies.CourseScreen
 import com.orbit.app.ui.studies.StudiesScreen
 import com.orbit.app.ui.studies.SubjectScreen
@@ -114,6 +120,7 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                         onOpenCalendar = { nav.switchTab("calendar") },
                         onOpenMoney = { nav.navigate("money") },
                         onOpenWorkout = { nav.navigate("gym/workout") { launchSingleTop = true } },
+                        onOpenHealth = { nav.navigate("health") },
                     )
                 }
                 composable("calendar") {
@@ -122,6 +129,7 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                         onOpenTags = { nav.navigate("tags") },
                         onOpenDiary = { nav.navigate("diary/${it.toEpochDay()}") },
                         onOpenWorkoutSession = { nav.navigate("gym/session/$it") },
+                        onOpenCycle = { nav.navigate("health/cycle") },
                     )
                 }
                 composable("todo") { TodoScreen() }
@@ -133,6 +141,7 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                         onOpenDiary = { nav.navigate("diary") },
                         onOpenGym = { nav.navigate("gym") },
                         onOpenStudies = { nav.navigate("studies") },
+                        onOpenHealth = { nav.navigate("health") },
                     )
                 }
                 composable(
@@ -196,6 +205,21 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                     SessionDetailScreen(e.arguments!!.getLong("id"), onBack = { nav.popBackStack() })
                 }
                 composable("gym/workout") { WorkoutScreen(onBack = { nav.popBackStack() }) }
+                composable("health") {
+                    HealthScreen(
+                        onBack = { nav.popBackStack() },
+                        onOpenCycle = { nav.navigate("health/cycle") },
+                        onOpenSleep = { nav.navigate("health/sleep") },
+                        onOpenWeight = { nav.navigate("health/weight") },
+                        onOpenMedications = { nav.navigate("health/meds") },
+                        onOpenConnect = { nav.navigate("health/connect") },
+                    )
+                }
+                composable("health/cycle") { CycleScreen(onBack = { nav.popBackStack() }) }
+                composable("health/sleep") { SleepScreen(onBack = { nav.popBackStack() }, onOpenConnect = { nav.navigate("health/connect") }) }
+                composable("health/weight") { WeightScreen(onBack = { nav.popBackStack() }) }
+                composable("health/meds") { MedicationsScreen(onBack = { nav.popBackStack() }) }
+                composable("health/connect") { HealthConnectScreen(onBack = { nav.popBackStack() }) }
                 composable("studies") {
                     StudiesScreen(onBack = { nav.popBackStack() }, onOpenSubject = { nav.navigate("studies/subject/$it") })
                 }

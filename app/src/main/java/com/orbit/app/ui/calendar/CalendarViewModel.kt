@@ -57,6 +57,8 @@ class CalendarViewModel(private val app: AppContainer) : ViewModel() {
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
+    val cycle: StateFlow<com.orbit.app.data.CycleInfo?> = app.health.cycle.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     fun toggleTodo(todo: Todo) {
         app.appScope.launch { app.repo.setTodoDone(todo, !todo.done) }
     }

@@ -13,10 +13,11 @@ import androidx.room.RoomDatabase
         DiaryEntry::class, DiaryPhoto::class,
         Exercise::class, Routine::class, RoutineExercise::class, WorkoutSession::class, WorkoutSet::class,
         Subject::class, Course::class, StudyDocument::class,
+        PeriodDay::class, HealthDay::class, WeightEntry::class, SleepLog::class, Medication::class, MedicationDose::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4), AutoMigration(from = 4, to = 5)],
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun tagDao(): TagDao
@@ -26,6 +27,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun diaryDao(): DiaryDao
     abstract fun gymDao(): GymDao
     abstract fun studiesDao(): StudiesDao
+    abstract fun healthDao(): HealthDao
 
     companion object {
         const val NAME = "orbit.db"

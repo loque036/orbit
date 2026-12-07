@@ -149,6 +149,7 @@ class RescheduleReceiver : BroadcastReceiver() {
         c.appScope.launch {
             try {
                 c.repo.rescheduleAllReminders()
+                c.health.rescheduleMedications()
             } finally {
                 pending.finish()
             }
