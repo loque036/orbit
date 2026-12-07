@@ -1,7 +1,7 @@
 # Orbit
 
-![Version](https://img.shields.io/badge/version-0.3.0-5B4DC7)
-![Phase](https://img.shields.io/badge/phase-3_of_6-orange)
+![Version](https://img.shields.io/badge/version-0.4.0-5B4DC7)
+![Phase](https://img.shields.io/badge/phase-4_of_6-orange)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
@@ -72,6 +72,14 @@ The app is in English, and switches to **Spanish (Spain)** by itself when the ph
   weight per workout for each exercise. Workouts also show in the calendar, and Home shows the one
   in progress.
 
+### Studies
+- **Subjects** with a colour and notes (teacher, room...), and **courses** inside each subject with
+  their own colour (the subject's by default).
+- **Documents** on a subject or on a course: PDFs, Word or slides, images, anything. They are copied
+  into the app, so they keep working if you move or delete the original, and they are included in
+  backups.
+- Tap a document to open it in the phone's own viewer, or share, rename or delete it from its menu.
+
 ### Backup
 - **Create backup** saves all data, settings and diary photos to one `.zip` file wherever you choose.
   The file is not encrypted, so keep it somewhere private.
@@ -87,8 +95,8 @@ The app is in English, and switches to **Spanish (Spain)** by itself when the ph
 | 1 | Calendar, tags, events with evaluation, to-dos, reminders, backup | ✅ done (v0.1.0) |
 | 2 | Money (income, expenses, savings, month comparison), diary with fingerprint lock | ✅ done (v0.2.0) |
 | 3 | Gym: exercises, weights, set and rest timers, routines, history | ✅ done (v0.3.0) |
-| 4 | Studies: subjects, courses, documents, colours | next |
-| 5 | Health: cycle, sleep from Health Connect (Mi Fitness), steps, water, mood, weight, medication | planned |
+| 4 | Studies: subjects, courses, documents, colours | ✅ done (v0.4.0) |
+| 5 | Health: cycle, sleep from Health Connect (Mi Fitness), steps, water, mood, weight, medication | next |
 | 6 | ChatGPT assistant | on hold |
 
 ## Known issues
@@ -133,7 +141,7 @@ Without them the release APK is built unsigned.
 | `app/src/main/java/com/orbit/app/notify` | Reminder scheduling and notifications |
 | `app/src/main/java/com/orbit/app/backup` | Backup and restore |
 | `app/src/main/java/com/orbit/app/gym` | Workout engine, timer service and rest alarm |
-| `app/src/main/java/com/orbit/app/ui` | Screens: home, calendar, event editor, to-dos, tags, money, diary, gym, settings |
+| `app/src/main/java/com/orbit/app/ui` | Screens: home, calendar, event editor, to-dos, tags, money, diary, gym, studies, settings |
 | `app/src/main/res/values-es` | Spanish (Spain) text |
 | `app/schemas` | Database schema history, used for migrations |
 

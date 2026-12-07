@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only temporary copies of study documents (named for the reader) are shared with other apps. -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+</paths>

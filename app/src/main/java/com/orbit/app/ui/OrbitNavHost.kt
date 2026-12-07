@@ -48,6 +48,9 @@ import com.orbit.app.ui.gym.GymScreen
 import com.orbit.app.ui.gym.RoutineEditorScreen
 import com.orbit.app.ui.gym.SessionDetailScreen
 import com.orbit.app.ui.gym.WorkoutScreen
+import com.orbit.app.ui.studies.CourseScreen
+import com.orbit.app.ui.studies.StudiesScreen
+import com.orbit.app.ui.studies.SubjectScreen
 import com.orbit.app.ui.home.HomeScreen
 import com.orbit.app.ui.settings.MoreScreen
 import com.orbit.app.ui.settings.SettingsScreen
@@ -129,6 +132,7 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                         onOpenMoney = { nav.navigate("money") },
                         onOpenDiary = { nav.navigate("diary") },
                         onOpenGym = { nav.navigate("gym") },
+                        onOpenStudies = { nav.navigate("studies") },
                     )
                 }
                 composable(
@@ -192,6 +196,19 @@ fun OrbitNavHost(pendingRoute: String?, onRouteHandled: () -> Unit) {
                     SessionDetailScreen(e.arguments!!.getLong("id"), onBack = { nav.popBackStack() })
                 }
                 composable("gym/workout") { WorkoutScreen(onBack = { nav.popBackStack() }) }
+                composable("studies") {
+                    StudiesScreen(onBack = { nav.popBackStack() }, onOpenSubject = { nav.navigate("studies/subject/$it") })
+                }
+                composable("studies/subject/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->
+                    SubjectScreen(
+                        subjectId = e.arguments!!.getLong("id"),
+                        onBack = { nav.popBackStack() },
+                        onOpenCourse = { nav.navigate("studies/course/$it") },
+                    )
+                }
+                composable("studies/course/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->
+                    CourseScreen(courseId = e.arguments!!.getLong("id"), onBack = { nav.popBackStack() })
+                }
                 composable("diary") {
                     DiaryGate(onBack = { nav.popBackStack() }) {
                         DiaryListScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate("diary/${it.toEpochDay()}") })

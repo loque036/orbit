@@ -30,6 +30,7 @@ class OrbitApp : Application() {
             container.money.ensureDefaultCategories()
             container.money.generateRecurring()
             container.gym.closeOrphanedSessions(launchedAt)
+            java.io.File(cacheDir, "shared").deleteRecursively()
         }
     }
 }
@@ -40,6 +41,7 @@ class AppContainer(context: Context) {
     val money = MoneyRepository(db)
     val diary = DiaryRepository(db, context)
     val gym = GymRepository(db)
+    val studies = com.orbit.app.data.StudiesRepository(context, db)
     val workout by lazy { com.orbit.app.gym.WorkoutEngine(context, this) }
     val prefs = Prefs(context)
     val diaryLock = DiaryLockState()

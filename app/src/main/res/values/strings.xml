@@ -297,4 +297,47 @@
     <string name="gym_notif_ready">Ready for %1$s</string>
     <string name="gym_rest_over">Rest is over</string>
     <string name="gym_rest_over_text">%1$s · set %2$d of %3$d</string>
+
+    <!-- Studies -->
+    <string name="module_studies_hint">Subjects, courses and documents</string>
+    <string name="studies_new_subject">New subject</string>
+    <string name="studies_edit_subject">Edit subject</string>
+    <string name="studies_new_course">New course</string>
+    <string name="studies_edit_course">Edit course</string>
+    <string name="studies_name">Name</string>
+    <string name="studies_no_subjects">No subjects yet. Add one to keep its courses and documents together.</string>
+    <string name="studies_courses">Courses</string>
+    <string name="studies_documents">Documents</string>
+    <string name="studies_subject_documents">Subject documents</string>
+    <string name="studies_no_courses">No courses yet</string>
+    <string name="studies_no_documents">No documents yet</string>
+    <string name="studies_add_documents">Add documents</string>
+    <string name="studies_adding">Copying documents…</string>
+    <plurals name="studies_import_failed">
+        <item quantity="one">%d file couldn\'t be added</item>
+        <item quantity="other">%d files couldn\'t be added</item>
+    </plurals>
+    <plurals name="studies_course_count">
+        <item quantity="one">%d course</item>
+        <item quantity="other">%d courses</item>
+    </plurals>
+    <plurals name="studies_document_count">
+        <item quantity="one">%d document</item>
+        <item quantity="other">%d documents</item>
+    </plurals>
+    <string name="studies_open">Open</string>
+    <string name="studies_share">Share</string>
+    <string name="studies_rename">Rename</string>
+    <string name="studies_edit">Edit</string>
+    <string name="studies_more">More options</string>
+    <string name="studies_no_viewer">No app on this phone can open this file</string>
+    <string name="studies_file_missing">This file is missing from the app</string>
+    <string name="studies_delete_subject_title">Delete subject?</string>
+    <string name="studies_delete_subject_message">%1$s, its courses and all their documents will be deleted.</string>
+    <string name="studies_delete_course_title">Delete course?</string>
+    <string name="studies_delete_course_message">%1$s and its documents will be deleted.</string>
+    <string name="studies_delete_document_title">Delete document?</string>
+    <string name="studies_delete_document_message">%1$s will be deleted from the app. The original file, if you still have it, isn\'t affected.</string>
+    <string name="studies_added_on">Added %1$s</string>
+    <string name="studies_in_subject">In %1$s</string>
 </resources>

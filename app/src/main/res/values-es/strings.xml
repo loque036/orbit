@@ -297,4 +297,50 @@
     <string name="gym_notif_ready">Listo para la %1$s</string>
     <string name="gym_rest_over">Se acabó el descanso</string>
     <string name="gym_rest_over_text">%1$s · serie %2$d de %3$d</string>
+
+    <!-- Estudios -->
+    <string name="module_studies_hint">Asignaturas, cursos y documentos</string>
+    <string name="studies_new_subject">Nueva asignatura</string>
+    <string name="studies_edit_subject">Editar asignatura</string>
+    <string name="studies_new_course">Nuevo curso</string>
+    <string name="studies_edit_course">Editar curso</string>
+    <string name="studies_name">Nombre</string>
+    <string name="studies_no_subjects">Aún no hay asignaturas. Añade una para tener juntos sus cursos y documentos.</string>
+    <string name="studies_courses">Cursos</string>
+    <string name="studies_documents">Documentos</string>
+    <string name="studies_subject_documents">Documentos de la asignatura</string>
+    <string name="studies_no_courses">Aún no hay cursos</string>
+    <string name="studies_no_documents">Aún no hay documentos</string>
+    <string name="studies_add_documents">Añadir documentos</string>
+    <string name="studies_adding">Copiando documentos…</string>
+    <plurals name="studies_import_failed">
+        <item quantity="one">No se ha podido añadir %d archivo</item>
+        <item quantity="many">No se han podido añadir %d archivos</item>
+        <item quantity="other">No se han podido añadir %d archivos</item>
+    </plurals>
+    <plurals name="studies_course_count">
+        <item quantity="one">%d curso</item>
+        <item quantity="many">%d cursos</item>
+        <item quantity="other">%d cursos</item>
+    </plurals>
+    <plurals name="studies_document_count">
+        <item quantity="one">%d documento</item>
+        <item quantity="many">%d documentos</item>
+        <item quantity="other">%d documentos</item>
+    </plurals>
+    <string name="studies_open">Abrir</string>
+    <string name="studies_share">Compartir</string>
+    <string name="studies_rename">Cambiar nombre</string>
+    <string name="studies_edit">Editar</string>
+    <string name="studies_more">Más opciones</string>
+    <string name="studies_no_viewer">Ninguna aplicación del teléfono puede abrir este archivo</string>
+    <string name="studies_file_missing">Este archivo ya no está en la aplicación</string>
+    <string name="studies_delete_subject_title">¿Eliminar la asignatura?</string>
+    <string name="studies_delete_subject_message">Se eliminarán %1$s, sus cursos y todos sus documentos.</string>
+    <string name="studies_delete_course_title">¿Eliminar el curso?</string>
+    <string name="studies_delete_course_message">Se eliminarán %1$s y sus documentos.</string>
+    <string name="studies_delete_document_title">¿Eliminar el documento?</string>
+    <string name="studies_delete_document_message">Se eliminará %1$s de la aplicación. El archivo original, si aún lo tienes, no se ve afectado.</string>
+    <string name="studies_added_on">Añadido el %1$s</string>
+    <string name="studies_in_subject">En %1$s</string>
 </resources>
